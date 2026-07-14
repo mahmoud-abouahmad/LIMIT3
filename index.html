@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3E276A">
+<title>اختبار حالات عدم التعيين | المدرس محمود الدياب</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--purple:#3e276a;--purple2:#5c3c91;--gold:#c9a227;--ink:#241b31;--muted:#6f667a;--line:#e9e1f2;--soft:#f7f3fc;--white:#fff;--ok:#1f8a5b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:
+radial-gradient(circle at 8% 8%,rgba(201,162,39,.14),transparent 28%),
+radial-gradient(circle at 92% 12%,rgba(62,39,106,.13),transparent 32%),
+linear-gradient(145deg,#f8f5fc 0%,#fff 58%,#f7f2ff 100%)}
+button,input,select{font:inherit}
+.app{width:min(980px,calc(100% - 28px));margin:26px auto 45px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;padding:18px 22px;background:rgba(255,255,255,.88);border:1px solid rgba(62,39,106,.1);border-radius:24px;box-shadow:0 16px 45px rgba(62,39,106,.1);backdrop-filter:blur(8px)}
+.identity{display:flex;align-items:center;gap:14px}.logo{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,var(--purple),var(--purple2));color:#fff;font-weight:800;font-size:24px;box-shadow:0 8px 22px rgba(62,39,106,.25);border:2px solid rgba(201,162,39,.85)}
+.identity h1{margin:0;color:var(--purple);font-size:clamp(19px,3vw,27px);line-height:1.35}.identity p{margin:3px 0 0;color:var(--muted);font-size:14px}.header-tag{padding:9px 14px;border-radius:999px;background:#fff8df;color:#765d0d;font-weight:700;border:1px solid #ecd879;white-space:nowrap}
+.panel{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 55px rgba(62,39,106,.12)}
+.hidden{display:none!important}
+.hero{text-align:center;padding:12px 0 5px}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--purple);font-size:14px;font-weight:700}.hero h2{margin:16px 0 8px;color:var(--purple);font-size:clamp(25px,5vw,38px)}.hero p{margin:0 auto;color:var(--muted);max-width:680px;line-height:1.9}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.summary-card{padding:18px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fff,var(--soft));text-align:center}.summary-card strong{display:block;color:var(--purple);font-size:20px}.summary-card span{font-size:13px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.btn{border:0;border-radius:14px;padding:14px 18px;cursor:pointer;font-weight:800;transition:.2s transform,.2s box-shadow,.2s opacity}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 9px 22px rgba(62,39,106,.24)}.btn-gold{background:linear-gradient(135deg,#d9b43a,var(--gold));color:#2d2408;box-shadow:0 9px 22px rgba(201,162,39,.22)}.btn-soft{background:#eee8f7;color:var(--purple)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.section-title{margin:0 0 6px;color:var(--purple);font-size:25px}.section-sub{margin:0 0 22px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;margin:0 0 7px;color:var(--purple);font-weight:700}.field input,.field select{width:100%;height:53px;border:1.5px solid #dcd2e8;border-radius:14px;padding:0 15px;background:#fff;color:var(--ink);outline:none;transition:.2s}.field input:focus,.field select:focus{border-color:var(--purple2);box-shadow:0 0 0 4px rgba(92,60,145,.1)}
+.info-box{margin:20px 0;padding:15px 17px;border-radius:15px;background:#fff9e5;border-right:5px solid var(--gold);color:#5d4d16;line-height:1.8}
+.quiz-head{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;align-items:center}.pill{padding:9px 13px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;font-size:14px}.pill.timer{background:#fff8df;color:#6e570d;border-color:#efd878}
+.progress{height:11px;border-radius:999px;background:#eee9f2;overflow:hidden;margin:18px 0 24px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e2c862);border-radius:inherit;transition:width .3s ease}
+.question-card{position:relative;min-height:180px;display:flex;align-items:center;justify-content:center;padding:28px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#fff 0%,#fbf9fe 100%);overflow:auto}.question-number{position:absolute;top:13px;right:15px;font-size:12px;color:var(--muted)}.math-question{width:100%;text-align:center;font-size:clamp(22px,4vw,31px);direction:ltr}.math-question mjx-container{margin:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.option{min-height:70px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--line);border-radius:17px;background:#fff;padding:12px;cursor:pointer;font-size:20px;font-weight:600;transition:.18s}.option:hover{border-color:#bba9d2;background:#fbf9fe}.option.selected{border-color:var(--gold);background:#fff9e5;box-shadow:0 0 0 4px rgba(201,162,39,.09)}.option-index{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--purple);font-size:13px;font-weight:800}.option.selected .option-index{background:var(--gold);color:#fff}.option mjx-container{margin:0!important;direction:ltr}
+.nav{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:20px}
+.result-box{text-align:center;padding:15px}.score-circle{width:145px;height:145px;margin:18px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--gold) var(--score-angle,0deg),#eee8f5 0);position:relative}.score-circle:before{content:'';position:absolute;inset:11px;background:#fff;border-radius:50%}.score-circle span{position:relative;color:var(--purple);font-size:27px;font-weight:800}.result-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.result-item{padding:14px;border-radius:15px;background:var(--soft)}.result-item b{display:block;color:var(--purple);font-size:18px}.result-item small{color:var(--muted)}
+.table-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.status{padding:11px 14px;border-radius:12px;background:#fff8df;color:#6d560d;border:1px solid #eed779}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:17px}table{width:100%;border-collapse:collapse;min-width:720px;background:#fff}th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--purple);color:#fff;font-weight:700}tbody tr:hover{background:#faf8fd}
+.footer{text-align:center;color:#8a8193;font-size:12px;margin-top:16px}
+@media(max-width:700px){.app{width:min(100% - 16px,980px);margin-top:10px}.header{align-items:flex-start;padding:14px}.header-tag{display:none}.logo{width:49px;height:49px;border-radius:15px}.panel{padding:18px;border-radius:20px}.summary{grid-template-columns:1fr}.actions,.form-grid,.options,.result-details{grid-template-columns:1fr}.quiz-head{grid-template-columns:1fr 1fr}.quiz-head .timer{grid-column:1/-1;text-align:center}.question-card{min-height:155px;padding:30px 8px 16px}.math-question{font-size:21px}.option{min-height:62px;font-size:18px}.nav{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="header">
+  <div class="identity"><div class="logo">م</div><div><h1>المدرس محمود الدياب</h1><p>نبدأ بالحلم ونصنع الإنجاز</p></div></div>
+  <div class="header-tag">رياضيات البكالوريا العلمي</div>
+</header>
+
+<section id="home" class="panel">
+  <div class="hero"><span class="eyebrow">اختبار إلكتروني تفاعلي</span><h2>حالات عدم التعيين الثلاث</h2><p>اختبار شامل في حساب النهايات، يعرض سؤالًا واحدًا في كل صفحة مع تنسيق رياضي واضح ومتابعة مباشرة للنتائج.</p></div>
+  <div class="summary">
+    <div class="summary-card"><strong>10 أسئلة</strong><span>لانهاية ناقص لانهاية — توابع جذرية</span></div>
+    <div class="summary-card"><strong>10 أسئلة</strong><span>لانهاية على لانهاية — توابع كسرية جذرية</span></div>
+    <div class="summary-card"><strong>10 أسئلة</strong><span>صفر على صفر — كسرية صحيحة وجذرية</span></div>
+  </div>
+  <div class="actions"><button class="btn btn-primary" onclick="showStudent()">دخول الطالبة</button><button class="btn btn-gold" onclick="showTeacherLogin()">دخول الأستاذ</button></div>
+</section>
+
+<section id="studentLogin" class="panel hidden">
+  <h2 class="section-title">بيانات الطالبة</h2><p class="section-sub">أدخلي الاسم واختاري المجموعة ثم ابدئي الاختبار.</p>
+  <div class="form-grid"><div class="field"><label for="studentName">الاسم الثلاثي</label><input id="studentName" autocomplete="name" placeholder="اكتبي الاسم الثلاثي"></div><div class="field"><label for="group">المجموعة</label><select id="group"><option value="">اختاري المجموعة</option><option>مجموعة ٢٧</option><option>مجموعة ٢٨</option></select></div></div>
+  <div class="info-box">لا تحتاج الطالبة إلى كلمة مرور. يجب الإجابة عن السؤال قبل الانتقال إلى السؤال التالي.</div>
+  <div class="actions"><button class="btn btn-primary" onclick="startQuiz()">بدء الاختبار</button><button class="btn btn-soft" onclick="home()">رجوع</button></div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="quiz-head"><span id="counter" class="pill"></span><span id="category" class="pill"></span><span id="timer" class="pill timer">00:00</span></div>
+  <div class="progress"><div id="bar" class="progress-bar"></div></div>
+  <div class="question-card"><span id="questionNumber" class="question-number"></span><div id="question" class="math-question"></div></div>
+  <div id="options" class="options"></div>
+  <div class="nav"><button id="prevBtn" class="btn btn-soft" onclick="prevQ()">السابق</button><button id="nextBtn" class="btn btn-primary" onclick="nextQ()">التالي</button></div>
+</section>
+
+<section id="result" class="panel hidden"><div class="result-box"><span class="eyebrow">تم حفظ النتيجة</span><h2 class="section-title" style="margin-top:14px">أحسنتِ، تم تسليم الاختبار</h2><div id="scoreCircle" class="score-circle"><span id="scoreInside"></span></div><div id="resultDetails" class="result-details"></div><button class="btn btn-primary" onclick="location.reload()">العودة إلى البداية</button></div></section>
+
+<section id="teacherLogin" class="panel hidden"><h2 class="section-title">دخول الأستاذ</h2><p class="section-sub">أدخل كلمة المرور للوصول إلى نتائج الطالبات.</p><div class="field"><label for="teacherPassword">كلمة المرور</label><input id="teacherPassword" type="password" inputmode="numeric" placeholder="كلمة مرور الأستاذ"></div><div class="actions"><button class="btn btn-gold" onclick="teacherEnter()">عرض النتائج</button><button class="btn btn-soft" onclick="home()">رجوع</button></div></section>
+
+<section id="teacher" class="panel hidden"><div class="table-tools"><div><h2 class="section-title">نتائج الطالبات</h2><p class="section-sub" style="margin-bottom:0">النتائج المحفوظة في Google Sheets</p></div><button class="btn btn-primary" style="width:auto" onclick="loadResults()">تحديث</button></div><div id="teacherStatus" class="status">جارِ تحميل النتائج...</div><br><div class="table-wrap"><table><thead><tr><th>الوقت</th><th>اسم الطالبة</th><th>المجموعة</th><th>العلامة</th><th>النسبة</th><th>مدة الحل</th></tr></thead><tbody id="resultsBody"></tbody></table></div><br><button class="btn btn-soft" onclick="home()">تسجيل الخروج</button></section>
+<div class="footer">جميع الحقوق محفوظة للمدرس محمود الدياب</div>
+</main>
+<script>
+const WEB_APP_URL='https://script.google.com/macros/s/AKfycbwdzqX1hxiWlsxfhO-Xb4VLAQHCETZgg1Pow9dr0wFVfODDN5H-0mxhTrwOBdPoA2f-Xg/exec';
+const TEACHER_PASSWORD='12233';
+const testName='اختبار حالات عدم التعيين الثلاث - 30 سؤال';
+const Q=[{"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{x^2+3x}-x)", "opts": ["\\frac12", "\\frac32", "3", "+\\infty"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{4x^2+x}-2x)", "opts": ["\\frac14", "\\frac12", "1", "2"], "ans": 0}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{x^2+5}-x)", "opts": ["0", "1", "5", "+\\infty"], "ans": 0}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{9x^2+6x}-3x)", "opts": ["0", "1", "2", "3"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{x^2+4x+1}-x)", "opts": ["1", "2", "4", "+\\infty"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{4x^2+8x}-2x)", "opts": ["1", "2", "4", "+\\infty"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{16x^2+4x}-4x)", "opts": ["\\frac18", "\\frac12", "1", "4"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{x^2+2x+7}-x)", "opts": ["0", "1", "2", "7"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{25x^2+10x}-5x)", "opts": ["\\frac15", "1", "2", "5"], "ans": 1}, {"cat": "∞ − ∞", "q": "\\lim_{x\\to+\\infty}(\\sqrt{9x^2+12x+1}-3x)", "opts": ["1", "2", "3", "4"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{4x^2+1}}{x+3}", "opts": ["1", "2", "3", "+\\infty"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{9x^2+x}+x}{2x-1}", "opts": ["1", "2", "3", "4"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{3x+1}{\\sqrt{x^2+5}}", "opts": ["1", "2", "3", "+\\infty"], "ans": 2}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{16x^2-1}}{2x+3}", "opts": ["1", "2", "4", "+\\infty"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{x^2+2x}+2x}{3x-1}", "opts": ["0", "1", "2", "3"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{2x-5}{\\sqrt{4x^2+x}+x}", "opts": ["\\frac13", "\\frac23", "1", "2"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{25x^2+4x}}{5x+1}", "opts": ["0", "1", "5", "+\\infty"], "ans": 1}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{4x^2+3}+x}{x-2}", "opts": ["1", "2", "3", "4"], "ans": 2}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{7x-1}{\\sqrt{49x^2+x}+2x}", "opts": ["\\frac79", "\\frac97", "1", "7"], "ans": 0}, {"cat": "∞ ÷ ∞", "q": "\\lim_{x\\to+\\infty}\\frac{\\sqrt{36x^2+x}-x}{5x+2}", "opts": ["0", "1", "5", "6"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to2}\\frac{x^2-4}{x-2}", "opts": ["2", "4", "6", "لا توجد"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to3}\\frac{x^2-9}{x-3}", "opts": ["3", "6", "9", "+\\infty"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to2}\\frac{x^2+x-6}{x-2}", "opts": ["3", "4", "5", "6"], "ans": 2}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to2}\\frac{x^3-8}{x-2}", "opts": ["4", "8", "12", "16"], "ans": 2}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to1}\\frac{x^2-1}{x^2+x-2}", "opts": ["\\frac12", "\\frac23", "1", "2"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to2}\\frac{\\sqrt{x+7}-3}{x-2}", "opts": ["\\frac13", "\\frac16", "3", "6"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to1}\\frac{\\sqrt{x+3}-2}{x-1}", "opts": ["\\frac14", "\\frac12", "2", "4"], "ans": 0}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to4}\\frac{\\sqrt{2x+1}-3}{x-4}", "opts": ["\\frac16", "\\frac13", "3", "6"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to9}\\frac{x-9}{\\sqrt{x}-3}", "opts": ["3", "6", "9", "12"], "ans": 1}, {"cat": "0 ÷ 0", "q": "\\lim_{x\\to2}\\frac{\\sqrt{x+5}-\\sqrt7}{x-2}", "opts": ["\\frac{1}{\\sqrt7}", "\\frac{1}{2\\sqrt7}", "\\frac{\\sqrt7}{2}", "2\\sqrt7"], "ans": 1}];
+let idx=0, answers=Array(Q.length).fill(null), startedAt=null, timerId=null;
+const $=id=>document.getElementById(id);
+function hideAll(){document.querySelectorAll('main > section').forEach(el=>el.classList.add('hidden'))}
+function show(id){hideAll();$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function home(){show('home')}
+function showStudent(){show('studentLogin')}
+function showTeacherLogin(){show('teacherLogin');$('teacherPassword').focus()}
+function startQuiz(){const n=$('studentName').value.trim(),g=$('group').value;if(n.length<3||!g){alert('اكتبي الاسم الثلاثي واختاري المجموعة.');return}startedAt=Date.now();show('quiz');render();timerId=setInterval(updateTimer,1000);updateTimer()}
+function updateTimer(){const s=Math.floor((Date.now()-startedAt)/1000),m=Math.floor(s/60);$('timer').textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+async function typeset(){if(window.MathJax?.typesetPromise){MathJax.typesetClear([$('question'),$('options')]);await MathJax.typesetPromise([$('question'),$('options')])}}
+function render(){const q=Q[idx];$('counter').textContent=`السؤال ${idx+1} من ${Q.length}`;$('questionNumber').textContent=`السؤال ${idx+1}`;$('category').textContent=q.cat;$('bar').style.width=`${((idx+1)/Q.length)*100}%`;$('question').innerHTML=String.raw`\[${q.q}\]`;$('options').innerHTML='';q.opts.forEach((o,i)=>{const d=document.createElement('button');d.type='button';d.className='option'+(answers[idx]===i?' selected':'');d.innerHTML=`<span class="option-index">${['أ','ب','ج','د'][i]}</span><span>${String.raw`\(${o}\)`}</span>`;d.onclick=()=>{answers[idx]=i;render()};$('options').appendChild(d)});$('prevBtn').disabled=idx===0;$('nextBtn').textContent=idx===Q.length-1?'تسليم الاختبار':'التالي';typeset()}
+function prevQ(){if(idx>0){idx--;render()}}
+function nextQ(){if(answers[idx]===null){alert('اختاري إجابة قبل الانتقال.');return}if(idx<Q.length-1){idx++;render()}else submitQuiz()}
+async function submitQuiz(){if(answers.some(a=>a===null)){alert('لم تتم الإجابة عن جميع الأسئلة.');return}clearInterval(timerId);const score=answers.reduce((s,a,i)=>s+(a===Q[i].ans),0);const secs=Math.floor((Date.now()-startedAt)/1000);const duration=`${Math.floor(secs/60)} دقيقة و ${secs%60} ثانية`;const percentage=Math.round(score/Q.length*100);const payload={action:'submit',test:testName,name:$('studentName').value.trim(),group:$('group').value,score,total:Q.length,percentage,duration,answers:answers.map((a,i)=>({question:i+1,selected:Q[i].opts[a],correct:Q[i].opts[Q[i].ans],isCorrect:a===Q[i].ans}))};try{await fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})}catch(e){console.error(e)}$('scoreCircle').style.setProperty('--score-angle',`${percentage*3.6}deg`);$('scoreInside').textContent=`${score} / ${Q.length}`;$('resultDetails').innerHTML=`<div class="result-item"><b>${payload.name}</b><small>اسم الطالبة</small></div><div class="result-item"><b>${payload.group}</b><small>المجموعة</small></div><div class="result-item"><b>${percentage}%</b><small>النسبة المئوية</small></div>`;show('result')}
+function teacherEnter(){if($('teacherPassword').value!==TEACHER_PASSWORD){alert('كلمة المرور غير صحيحة.');return}show('teacher');loadResults()}
+async function loadResults(){$('teacherStatus').textContent='جارِ تحميل النتائج...';$('resultsBody').innerHTML='';try{const r=await fetch(`${WEB_APP_URL}?action=results&password=${encodeURIComponent(TEACHER_PASSWORD)}`);const data=await r.json();if(!data.ok)throw new Error(data.error||'تعذر جلب النتائج');const rows=[...data.results].reverse();rows.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${x.time||''}</td><td>${x.name||''}</td><td>${x.group||''}</td><td>${x.score||''} / ${x.total||30}</td><td>${x.percentage||''}%</td><td>${x.duration||''}</td>`;$('resultsBody').appendChild(tr)});$('teacherStatus').textContent=`عدد النتائج المعروضة: ${rows.length}`}catch(e){$('teacherStatus').textContent='تعذر عرض النتائج. تأكد من تحديث كود Apps Script وإعادة نشره بصلاحية الوصول للجميع.'}}
+</script>
+</body></html>
